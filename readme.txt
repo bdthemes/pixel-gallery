@@ -277,9 +277,9 @@ tips and security notices) from the setup wizard's welcome screen.
 * What is sent: the email address entered on the welcome screen and the first
   and last name from that administrator's WordPress profile. No visitor data is
   sent.
-* When: only when an administrator clicks "Get Started" on the setup wizard's
-  welcome screen with the newsletter checkbox ticked. The checkbox is ticked by
-  default; nothing is sent when it is unticked.
+* When: only if an administrator ticks the newsletter checkbox on the setup
+  wizard's welcome screen (it is unticked by default) and then clicks "Get
+  Started". Nothing is sent when the box is left unticked.
 * Service provided by BdThemes — Terms of Service: https://bdthemes.com/terms-conditions/ — Privacy Policy: https://bdthemes.com/privacy-policy/
 
 The admin UI and the Elementor panel also link out to `https://bdthemes.com/`,
