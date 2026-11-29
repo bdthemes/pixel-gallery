@@ -268,6 +268,20 @@ iframe.
 * Service provided by Vimeo — Terms of Service: https://vimeo.com/terms — Privacy Policy: https://vimeo.com/privacy
 * Service provided by YouTube (Google) — Terms of Service: https://www.youtube.com/t/terms — Privacy Policy: https://policies.google.com/privacy
 
+= 4. BdThemes newsletter =
+
+Used to subscribe an administrator to the BdThemes newsletter (product news,
+tips and security notices) from the setup wizard's welcome screen.
+
+* Endpoint: `https://marketing.sigmative.com`
+* What is sent: the email address entered on the welcome screen and the first
+  and last name from that administrator's WordPress profile. No visitor data is
+  sent.
+* When: only when an administrator clicks "Get Started" on the setup wizard's
+  welcome screen with the newsletter checkbox ticked. The checkbox is ticked by
+  default; nothing is sent when it is unticked.
+* Service provided by BdThemes — Terms of Service: https://bdthemes.com/terms-conditions/ — Privacy Policy: https://bdthemes.com/privacy-policy/
+
 The admin UI and the Elementor panel also link out to `https://bdthemes.com/`,
 `https://pixelgallery.pro/`, `https://store.bdthemes.com/`,
 `https://account.bdthemes.com/`, `https://feedback.bdthemes.com/`,

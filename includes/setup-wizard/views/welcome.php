@@ -61,6 +61,8 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
     </div>
 
+    <?php require plugin_dir_path( BDTPG__FILE__ ) . 'includes/setup-wizard/views/subscribe.php'; ?>
+
     <div class="bdt-wizard-navigation">
         <button class="bdt-button bdt-button-primary bdt-wizard-next" data-step="features">
             <?php esc_html_e( 'Get Started', 'pixel-gallery' ); ?>
