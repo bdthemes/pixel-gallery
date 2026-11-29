@@ -1482,6 +1482,110 @@
   position: relative;
   z-index: 1;
 }
+
+/* Newsletter subscribe — its own section below the welcome features */
+.bdt-setup-wizard .bdt-setup-wizard-subscribe {
+  margin-block: 50px 10px;
+  padding-block-start: 40px;
+  border-block-start: 1px solid var(--pg-gray-medium);
+}
+
+.bdt-setup-wizard .bdt-subscribe-card {
+  background: var(--pg-white);
+  border: none;
+  border-radius: var(--pg-border-radius);
+  padding: clamp(20px, 3vw, 32px);
+  max-inline-size: 700px;
+  margin-inline: auto;
+  text-align: start;
+  box-shadow: none;
+}
+
+.bdt-setup-wizard .bdt-subscribe-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-block-end: 16px;
+}
+
+.bdt-setup-wizard .bdt-subscribe-guarantee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  color: #b8b8b8;
+  white-space: nowrap;
+}
+
+.bdt-setup-wizard .bdt-subscribe-guarantee .dashicons {
+  font-size: 16px;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.bdt-setup-wizard .bdt-subscribe-field {
+  margin-block-end: 18px;
+}
+
+.bdt-setup-wizard input.bdt-subscribe-email {
+  inline-size: 100%;
+  padding-block: 12px;
+  padding-inline: 16px;
+  font-size: 15px;
+  color: var(--pg-text-dark);
+  /* Same border as the consent checkbox, so the two read as one control set. */
+  border: 1px solid var(--pg-gray-medium);
+  border-radius: 6px;
+  box-shadow: none;
+  transition: var(--pg-transition);
+}
+
+.bdt-setup-wizard input.bdt-subscribe-email:focus {
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, .15);
+  outline: none;
+}
+
+.bdt-setup-wizard .bdt-subscribe-consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--pg-text-light);
+  cursor: pointer;
+}
+
+.bdt-setup-wizard .bdt-subscribe-consent-label input[type="checkbox"] {
+  flex: 0 0 auto;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 2px 0 0;
+  background: transparent;
+  border: 1px solid var(--pg-gray-medium);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* No fill when checked — just the tick. */
+.bdt-setup-wizard .bdt-subscribe-consent-label input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-start: 5px;
+  inline-size: 5px;
+  block-size: 10px;
+  border: solid var(--pg-text-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
 /* Skip is a real button so keyboard users can reach it; keep the plain-text look. */
 .bdt-setup-wizard button.bdt-close-button {
   background: none;
