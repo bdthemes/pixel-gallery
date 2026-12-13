@@ -2276,7 +2276,8 @@ trait Global_Widget_Controls
 		$image_src = wp_get_attachment_image_src(get_post_thumbnail_id($post_id), $size);
 
 		if (!$image_src) {
-			printf('<img src="%1$s" alt="%2$s" class="pg-%3$s-img">', esc_url($placeholder_image_src), esc_html(get_the_title()), esc_attr($name));
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The title is escaped with esc_attr(); the helper only turns [ and ] into entities.
+			printf('<img src="%1$s" alt="%2$s" class="pg-%3$s-img">', esc_url($placeholder_image_src), pixel_gallery_escape_shortcode_brackets(esc_attr(get_the_title())), esc_attr($name));
 		} else {
 			print (wp_get_attachment_image(
 				get_post_thumbnail_id(),
@@ -2284,7 +2285,7 @@ trait Global_Widget_Controls
 				false,
 				[
 					'class' => 'pg-' . esc_attr($name) . '-img',
-					'alt' => esc_html(get_the_title())
+					'alt' => pixel_gallery_escape_shortcode_brackets(esc_attr(get_the_title()))
 				]
 			));
 		}
@@ -2395,7 +2396,8 @@ trait Global_Widget_Controls
 		printf(
 			'<%1$s class="pg-%3$s-title"><a href="%4$s">%2$s</a></%1$s>',
 			esc_attr(Utils::get_valid_html_tag($settings['title_tag'])),
-			esc_html(get_the_title()),
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The title is escaped with esc_html(); the helper only turns [ and ] into entities.
+			pixel_gallery_escape_shortcode_brackets(esc_html(get_the_title())),
 			esc_attr($name),
 			esc_url(get_permalink())
 		);
@@ -2428,7 +2430,10 @@ trait Global_Widget_Controls
 		?>
 
 		<div class="pg-<?php echo esc_attr($name); ?>-meta">
-			<?php echo wp_kses_post(pixel_gallery_get_category_list($settings['posts_source'])); ?>
+			<?php
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses_post(); the helper only turns [ and ] into entities.
+			echo pixel_gallery_escape_shortcode_brackets(wp_kses_post(pixel_gallery_get_category_list($settings['posts_source'])));
+			?>
 		</div>
 
 		<?php

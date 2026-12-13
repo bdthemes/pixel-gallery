@@ -91,3 +91,24 @@ if ( ! function_exists( 'pixel_gallery_sanitize_query_post_type' ) ) {
 		return $fallback;
 	}
 }
+
+if ( ! function_exists( 'pixel_gallery_escape_shortcode_brackets' ) ) {
+	/**
+	 * Turn [ and ] into character references, so printed text cannot run as a shortcode.
+	 *
+	 * Widget output becomes part of the_content, where WordPress runs shortcodes after
+	 * the widgets have rendered, inside attribute values too. esc_html() and esc_attr()
+	 * keep [ and ], so a post title such as "[some_shortcode]" in a dynamic gallery would
+	 * run. The page author does not write those titles: the Source control lists every
+	 * public post type. The browser still shows the brackets.
+	 *
+	 * Call it last, on text that is already escaped: wp_kses_post() decodes character
+	 * references inside attribute values, and esc_url() would mangle the ampersand.
+	 *
+	 * @param string $text Escaped text or attribute value.
+	 * @return string
+	 */
+	function pixel_gallery_escape_shortcode_brackets( $text ) {
+		return str_replace( [ '[', ']' ], [ '&#91;', '&#93;' ], (string) $text );
+	}
+}
