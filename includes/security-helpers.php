@@ -108,11 +108,17 @@ if ( ! function_exists( 'pixel_gallery_escape_shortcode_brackets' ) ) {
 	 * The references are hexadecimal on purpose. Every do_shortcode() pass ends by
 	 * turning &#91; and &#93; back into brackets, and Elementor's element cache
 	 * renders widgets inside such a pass, so decimal ones would run in the next.
+	 * For the same reason brackets that arrive already written as decimal references
+	 * are converted too, zero-padded or without the semicolon (kses adds it).
 	 *
 	 * @param string $text Escaped text or attribute value.
 	 * @return string
 	 */
 	function pixel_gallery_escape_shortcode_brackets( $text ) {
-		return str_replace( [ '[', ']' ], [ '&#x5B;', '&#x5D;' ], (string) $text );
+		return (string) preg_replace(
+			[ '/\[|&#0*+91(?![0-9]);?/', '/\]|&#0*+93(?![0-9]);?/' ],
+			[ '&#x5B;', '&#x5D;' ],
+			(string) $text
+		);
 	}
 }
