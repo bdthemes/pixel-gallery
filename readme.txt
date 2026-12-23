@@ -344,9 +344,10 @@ https://youtu.be/f70l2qE7W7o
 
 == Changelog ==
 
-= 2.3.6 [15th December 2026] =
+= 2.3.6 [23rd December 2026] =
 
 * Fixed: Post titles and category names in dynamic galleries no longer run shortcodes when Elementor's Element Caching is on
+* Fixed: Pagination links no longer run shortcodes
 
 = 2.3.5 [14th December 2026] =
 
